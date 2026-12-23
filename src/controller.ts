@@ -41,7 +41,7 @@ export const addThirdPersonController = (player: Entity, camera: Entity, model: 
             cameraDistance: 3.1,
             cameraHeight: 1.62,
             initialPitch: 8,
-            invertLookY: false,
+            invertLookY: true,
             jumpForce: 520,
             speedGround: 58,
             lookSens: 0.12

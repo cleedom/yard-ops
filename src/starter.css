@@ -19,6 +19,7 @@ body {
 
 canvas {
     display: block;
+    touch-action: none;
 }
 
 [hidden] {
@@ -234,4 +235,161 @@ h1 {
 .banner.match {
     top: 34%;
     color: #f0d9a0;
+}
+
+.touch-hint,
+.touch-controls {
+    display: none;
+}
+
+.touch-controls {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.stick {
+    position: absolute;
+    left: calc(84px + env(safe-area-inset-left));
+    bottom: calc(84px + env(safe-area-inset-bottom));
+    width: 112px;
+    height: 112px;
+    border: 2px solid #ffffff55;
+    border-radius: 50%;
+    background: #0006;
+    translate: -50% 50%;
+}
+
+.stick.active {
+    bottom: auto;
+    translate: -50% -50%;
+}
+
+.stick-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: #f4f1e8cc;
+    translate: -50% -50%;
+}
+
+.touch-actions {
+    position: absolute;
+    right: calc(12px + env(safe-area-inset-right));
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: 58px 58px 72px;
+    grid-template-rows: 58px 58px 76px;
+    gap: 8px;
+    pointer-events: auto;
+}
+
+.touch-actions button {
+    width: 58px;
+    height: 58px;
+    border: 1px solid #ffffff40;
+    border-radius: 50%;
+    background: #0b1019cc;
+    color: #f4f1e8;
+    font:
+        650 11px/1 Inter,
+        ui-sans-serif,
+        system-ui,
+        sans-serif;
+    touch-action: none;
+    user-select: none;
+}
+
+#btn-heal {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+#btn-reload {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#btn-swap {
+    grid-column: 3;
+    grid-row: 1;
+}
+
+#btn-sprint {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#btn-jump {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+#btn-aim {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.touch-actions button.fire {
+    grid-column: 2 / 4;
+    grid-row: 3;
+    width: 76px;
+    height: 76px;
+    justify-self: end;
+    background: #8a3a2acc;
+    font-size: 16px;
+}
+
+body.touch-ui .desktop-hint {
+    display: none;
+}
+
+body.touch-ui .touch-hint,
+body.touch-ui .touch-controls {
+    display: block;
+}
+
+body.touch-ui .kill-feed {
+    top: 72px;
+    left: 18px;
+    right: auto;
+    width: auto;
+    max-width: calc(100vw - 130px);
+    translate: none;
+    text-align: left;
+}
+
+body.touch-ui .bottom-left {
+    bottom: 248px;
+}
+
+body.touch-ui .bottom-right {
+    right: 16px;
+    bottom: 228px;
+}
+
+body.touch-ui .health-bar {
+    width: 120px;
+}
+
+body.touch-ui .touch-hint {
+    display: none;
+}
+
+body.touch-ui .hint {
+    bottom: calc(8px + env(safe-area-inset-bottom));
+    text-align: center;
+}
+
+@media (pointer: coarse), (hover: none) {
+    .desktop-hint {
+        display: none;
+    }
+
+    .touch-hint {
+        display: block;
+    }
 }

@@ -12,10 +12,19 @@ Play the current build: <https://cleedom.github.io/yard-ops/>
 
 ## Controls
 
+Desktop:
+
 - Click the yard to lock the mouse
 - WASD move, mouse look, Space jump, Shift sprint
 - LMB fire, RMB aim, R reload
 - 1 / 2 swap weapons, Q use the kit heal
+
+Phone:
+
+- Left stick moves; push it fully or hold Sprint to run
+- Drag the right side of the screen to look
+- Fire, Aim, Jump, Reload, Heal, and Swap buttons sit on the right
+- Double-tap also jumps
 
 ## Prerequisites
 

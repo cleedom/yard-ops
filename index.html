@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <link rel="icon" type="image/png" href="/src/assets/playcanvas.png" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
         <title>Yard Ops</title>
     </head>
     <body>
@@ -13,8 +13,8 @@
                 <p class="eyebrow">Yard Ops</p>
                 <h1>Choose a kit</h1>
                 <p>
-                    Third-person free-for-all on a compact container yard. Click a kit, then click the yard to lock the
-                    mouse.
+                    Third-person free-for-all on a compact container yard. Choose a kit, then click the yard to lock the
+                    mouse, or use the on-screen controls on a phone.
                 </p>
                 <div id="kit-list" class="kit-list"></div>
             </section>
@@ -41,9 +41,26 @@
             </div>
             <div id="death-banner" class="banner" hidden></div>
             <div id="match-banner" class="banner match" hidden></div>
-            <p class="hint">
+            <p class="hint desktop-hint">
                 WASD move · Mouse look · LMB fire · RMB aim · R reload · Q heal · 1/2 weapons · Shift sprint
             </p>
+            <p class="hint touch-hint">
+                Left stick move · Drag right side to look · Fire, Aim, Jump, Reload, Heal, Swap
+            </p>
+            <div id="touch-controls" class="touch-controls" hidden>
+                <div id="stick-left" class="stick">
+                    <div id="stick-left-knob" class="stick-knob"></div>
+                </div>
+                <div class="touch-actions">
+                    <button type="button" id="btn-heal">Heal</button>
+                    <button type="button" id="btn-reload">Reload</button>
+                    <button type="button" id="btn-swap">Swap</button>
+                    <button type="button" id="btn-sprint">Sprint</button>
+                    <button type="button" id="btn-jump">Jump</button>
+                    <button type="button" id="btn-aim">Aim</button>
+                    <button type="button" id="btn-fire" class="fire">Fire</button>
+                </div>
+            </div>
         </div>
         <script type="module" src="/src/main.ts"></script>
     </body>

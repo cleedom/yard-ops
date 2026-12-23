@@ -28,6 +28,7 @@ import { Hud } from './game/hud';
 import { GameInput } from './game/input';
 import { HEALS, KITS } from './game/kits';
 import { buildYard, SPAWNS } from './game/map';
+import { prefersTouchControls, TouchControls } from './game/touch-controls';
 import type { Combatant, KitId } from './game/types';
 import { activeWeapon, createWeaponState } from './game/weapons';
 import './starter.css';
@@ -170,12 +171,19 @@ const botRigs = BOT_KITS.map((kitId, i) => {
 
 const input = new GameInput(canvas);
 const hud = new Hud();
+const touch = new TouchControls(input, app);
 hud.showKitSelect(true);
+touch.setVisible(false);
 
 let deployed = false;
 let matchOver: string | null = null;
 let feed = 'Select a kit to deploy.';
 let feedTimer = 0;
+let touchUi = prefersTouchControls();
+
+window.addEventListener('pointerdown', (event) => {
+    if (event.pointerType === 'touch') touchUi = true;
+});
 
 const pickSpawn = (who: Combatant) => {
     let best = SPAWNS[0];
@@ -221,10 +229,15 @@ const applyKit = (kitId: KitId) => {
     resetCombatant(player, kitId);
     deployed = true;
     hud.showKitSelect(false);
-    feed = `${KITS[kitId].name} ready. Click the yard to fight.`;
+    touch.setVisible(touchUi);
+    feed = touchUi
+        ? `${KITS[kitId].name} ready. Use the left stick to move and drag the right side to look.`
+        : `${KITS[kitId].name} ready. Click the yard to fight.`;
 };
 
 hud.onKitSelected = (kitId) => applyKit(kitId);
+
+const playerGrounded = () => Boolean((controller as { _grounded?: boolean })._grounded);
 
 const faceCamera = () => {
     tmpQ.setFromEulerAngles(0, controller._yaw, 0);
@@ -246,8 +259,10 @@ app.on('update', (dt: number) => {
     feedTimer = Math.max(0, feedTimer - dt);
     if (feedTimer === 0) hud.setFeed(feed);
 
+    touch.setVisible(touchUi);
+
     const aiming = input.rightDown && player.alive && player.healTimer <= 0;
-    const sprinting = input.keys.has('ShiftLeft') || input.keys.has('ShiftRight');
+    const sprinting = input.sprintHeld || input.keys.has('ShiftLeft') || input.keys.has('ShiftRight');
     controller.cameraDistance = aiming ? 1.7 : 3.1;
     controller._targetCameraDistance = controller.cameraDistance;
     controller.cameraHeight = aiming ? 1.68 : 1.62;
@@ -272,6 +287,10 @@ app.on('update', (dt: number) => {
 
     const slot = input.consumeSlot();
     if (slot !== null && player.alive) player.activeSlot = slot;
+    if (input.consumeSwap() && player.alive) player.activeSlot = player.activeSlot === 0 ? 1 : 0;
+    if (input.consumeJump() && player.alive && player.healTimer <= 0 && playerGrounded()) {
+        player.entity.rigidbody?.applyImpulse(0, controller.jumpForce, 0);
+    }
     if (input.consumeReload() && player.alive) beginReload(activeWeapon(player.weapons, player.activeSlot));
     if (
         input.consumeHeal() &&
@@ -349,4 +368,5 @@ app.on('postUpdate', () => {
 
 app.on('destroy', () => {
     input.destroy();
+    touch.destroy();
 });

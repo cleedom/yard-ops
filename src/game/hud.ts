@@ -51,8 +51,9 @@ export class Hud {
             : weapon.reloading > 0
               ? 'RELOADING'
               : `${weapon.mag} / ${weapon.reserve}`;
+        const healHint = document.body.classList.contains('touch-ui') ? '' : '  [Q]';
         el('heal-text').textContent =
-            player.healTimer > 0 ? `${heal.name} ${player.healTimer.toFixed(1)}s` : `${heal.name}  [Q]`;
+            player.healTimer > 0 ? `${heal.name} ${player.healTimer.toFixed(1)}s` : `${heal.name}${healHint}`;
         el('score-text').textContent = `${player.kills} kills`;
         el('crosshair').classList.toggle('ads', aiming);
         el('death-banner').hidden = player.alive;
