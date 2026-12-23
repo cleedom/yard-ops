@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="icon" type="image/png" href="/src/assets/playcanvas.png" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Yard Ops</title>
+    </head>
+    <body>
+        <canvas id="application-canvas"></canvas>
+        <div id="kit-select" class="overlay">
+            <section class="panel kit-panel">
+                <p class="eyebrow">Yard Ops</p>
+                <h1>Choose a kit</h1>
+                <p>
+                    Third-person free-for-all on a compact container yard. Click a kit, then click the yard to lock the
+                    mouse.
+                </p>
+                <div id="kit-list" class="kit-list"></div>
+            </section>
+        </div>
+        <div id="play-hud" class="hud" hidden>
+            <div class="top-left">
+                <div id="kit-name"></div>
+                <div id="score-text"></div>
+            </div>
+            <pre id="scoreboard" class="scoreboard"></pre>
+            <div id="kill-feed" class="kill-feed"></div>
+            <div id="crosshair" class="crosshair"></div>
+            <div id="hit-marker" class="hit-marker"></div>
+            <div class="bottom-left">
+                <div class="health-row">
+                    <span id="health-text">100</span>
+                    <div class="health-bar"><div id="health-fill"></div></div>
+                </div>
+                <div id="heal-text"></div>
+            </div>
+            <div class="bottom-right">
+                <div id="weapon-name"></div>
+                <div id="ammo-text"></div>
+            </div>
+            <div id="death-banner" class="banner" hidden></div>
+            <div id="match-banner" class="banner match" hidden></div>
+            <p class="hint">
+                WASD move · Mouse look · LMB fire · RMB aim · R reload · Q heal · 1/2 weapons · Shift sprint
+            </p>
+        </div>
+        <script type="module" src="/src/main.ts"></script>
+    </body>
+</html>
