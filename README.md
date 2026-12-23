@@ -2,6 +2,8 @@
 
 A local PlayCanvas third-person shooter. Pick one of three kits and fight bots on a compact container yard.
 
+Play the current build: <https://cleedom.github.io/yard-ops/>
+
 ## Kits
 
 1. **Marksman** — sniper, pistol, bandage kit
@@ -27,6 +29,8 @@ npm run dev
 ```
 
 The app runs at <http://localhost:5173>.
+
+The GitHub play-test build is published from `main` to <https://cleedom.github.io/yard-ops/>.
 
 ## Scripts
 
