@@ -68,8 +68,10 @@ export const createSoldier = (
     limb(model, 'left-leg', [-0.15, -0.44, 0], -0.43, [0.24, 0.86, 0.34], pants);
     limb(model, 'right-leg', [0.15, -0.44, 0], -0.43, [0.24, 0.86, 0.34], pants);
 
-    const gun = part(model, 'weapon', [0.28, 0.08, -0.42], [0.08, 0.1, 0.72], MATERIALS.gun);
-    const flash = part(model, 'muzzle-flash', [0.28, 0.1, -0.82], [0.08, 0.08, 0.12], MATERIALS.flash);
+    // Controller and bot yaw use atan2(x, z), which faces local +Z. Keep the gun on that axis
+    // so it sits in front of the soldier instead of out the back.
+    const gun = part(model, 'weapon', [0.28, 0.08, 0.42], [0.08, 0.1, 0.72], MATERIALS.gun);
+    const flash = part(model, 'muzzle-flash', [0.28, 0.1, 0.82], [0.08, 0.08, 0.12], MATERIALS.flash);
     flash.enabled = false;
 
     entity.addChild(model);
